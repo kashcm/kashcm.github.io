@@ -59,6 +59,7 @@ p { margin: 0; }
   gap: 8px 24px; padding-top: clamp(28px, 5vw, 52px);
 }
 .name { font-family: var(--serif); font-weight: 500; font-size: 24px; letter-spacing: -0.01em; margin: 0; line-height: 1.2; }
+.name .role { font-family: var(--grotesk); font-size: 0.4em; font-weight: 500; letter-spacing: 0; color: var(--accent); margin-left: 0.5em; white-space: nowrap; }
 .contact { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; margin: 0; padding: 0; font-family: var(--grotesk); font-size: 15px; }
 .contact a { color: var(--ink); text-decoration-color: var(--rule); }
 .contact a:hover { color: var(--accent); text-decoration-color: var(--accent); }
@@ -186,7 +187,7 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 18px; display: fl
 
 <header class="wrap">
   <div class="top">
-    <h1 class="name">Kash Chilakamarthy</h1>
+    <h1 class="name">Kash Chilakamarthy <span class="role">Tech Lead and Product Owner, Agent Systems, IBM Instana</span></h1>
     <ul class="contact">
       <li>Austin, Texas</li>
       <li><a href="mailto:kasyap.cm@gmail.com">kasyap.cm@gmail.com</a></li>
