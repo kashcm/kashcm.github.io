@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kash Chilakamarthy</title>
+<meta name="description" content="Kash Chilakamarthy builds autonomous agents that run in production, and the harnesses, eval gates and memory that keep them honest.">
+<meta property="og:title" content="Kash Chilakamarthy">
+<meta property="og:description" content="Production agents, eval gates, and the measurements behind them.">
+<meta property="og:type" content="profile">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E6B4E'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #FFFFFF;
+  --ink: #182220;
+  --muted: #5C6866;
+  --rule: #DDE3E0;
+  --accent: #0E6B4E;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --grotesk: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --fig-col: 9.5rem;
+  --gutter: clamp(16px, 5vw, 56px);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151B19;
+    --ink: #E8ECEA;
+    --muted: #9CA8A4;
+    --rule: #2A3330;
+    --accent: #63C99A;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17.5px;
+  line-height: 1.55;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 var(--gutter); }
+p { margin: 0; }
+
+.top {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 8px 24px; padding-top: clamp(28px, 5vw, 52px);
+}
+.name { font-family: var(--serif); font-weight: 500; font-size: 24px; letter-spacing: -0.01em; margin: 0; line-height: 1.2; }
+.contact { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; margin: 0; padding: 0; font-family: var(--grotesk); font-size: 15px; }
+.contact a { color: var(--ink); text-decoration-color: var(--rule); }
+.contact a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.contact .site { display: none; }
+
+.statement {
+  font-size: clamp(25px, 3.6vw, 36px);
+  line-height: 1.22;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  max-width: 34ch;
+  margin: clamp(44px, 8vw, 88px) 0 0;
+  text-wrap: pretty;
+}
+.statement em { font-style: italic; font-weight: 400; }
+
+.row {
+  display: grid;
+  grid-template-columns: var(--fig-col) minmax(0, 1fr);
+  column-gap: 32px;
+  align-items: start;
+  margin-top: 26px;
+}
+.row .claim { grid-column: 2; grid-row: 1; max-width: 62ch; text-wrap: pretty; }
+.row .fig { grid-column: 1; grid-row: 1; font-family: var(--grotesk); line-height: 1.05; padding-top: 2px; }
+.fig b { display: block; font-weight: 600; font-size: 27px; letter-spacing: -0.015em; font-variant-numeric: lining-nums; color: var(--accent); }
+.fig b.word { font-size: 19px; letter-spacing: 0; padding-top: 4px; color: var(--ink); }
+.fig b.word.off { color: var(--muted); }
+.fig small { display: block; font-size: 13.5px; color: var(--muted); margin-top: 6px; line-height: 1.3; }
+
+.proof { margin-top: clamp(36px, 6vw, 60px); }
+.proof .row { grid-template-columns: var(--fig-col) minmax(0, 1fr) auto; margin-top: 22px; }
+.proof .row .fig b { font-size: 25px; }
+.proof .where { grid-column: 3; grid-row: 1; font-family: var(--grotesk); font-size: 14.5px; padding-top: 6px; white-space: nowrap; }
+
+section { margin-top: clamp(56px, 9vw, 92px); border-top: 1px solid var(--rule); padding-top: 28px; }
+section h2 {
+  font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 3vw, 31px); line-height: 1.15;
+  letter-spacing: -0.012em; margin: 0;
+}
+.intro { color: var(--muted); max-width: 58ch; margin-top: 10px; }
+section .rows { margin-top: 8px; }
+
+.job { margin-top: 30px; }
+.job h3 { font-family: var(--serif); font-weight: 600; font-size: 21px; line-height: 1.25; margin: 0; letter-spacing: -0.005em; }
+.job .when { font-family: var(--grotesk); font-size: 14.5px; color: var(--muted); margin-top: 4px; }
+h4 { font-family: var(--grotesk); font-weight: 600; font-size: 15.5px; line-height: 1.3; margin: 34px 0 0; padding-left: calc(var(--fig-col) + 32px); }
+h4 span { font-weight: 400; color: var(--muted); }
+h4 + .row { margin-top: 14px; }
+
+.nb { white-space: nowrap; }
+.projects .row { margin-top: 22px; }
+.projects .fig b.word { color: var(--ink); }
+.projects .claim .status { display: block; font-family: var(--grotesk); font-size: 14.5px; color: var(--muted); margin-top: 6px; }
+.projects .claim .status a { color: var(--accent); }
+
+.skills { margin: 18px 0 0; display: grid; gap: 10px; max-width: 74ch; }
+.skills div { display: grid; grid-template-columns: var(--fig-col) 1fr; column-gap: 32px; }
+.skills dt { font-family: var(--grotesk); font-weight: 600; font-size: 15.5px; padding-top: 3px; }
+.skills dd { margin: 0; }
+
+footer { color: var(--muted); font-family: var(--grotesk); font-size: 14px; margin-top: clamp(56px, 9vw, 92px); padding-bottom: 56px; }
+footer .wrap { border-top: 1px solid var(--rule); padding-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 24px; }
+
+@media (max-width: 680px) {
+  :root { --fig-col: 8rem; }
+  body { font-size: 17px; }
+  .row, .proof .row, .projects .row { grid-template-columns: 1fr; row-gap: 6px; }
+  .row .fig, .row .claim, .proof .where { grid-column: 1; grid-row: auto; }
+  .row .fig { order: -1; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .fig b { font-size: 23px; }
+  .fig b.word { font-size: 17px; padding-top: 0; }
+  .fig small { margin-top: 0; }
+  .proof .row .fig b { font-size: 23px; }
+  .proof .where { padding-top: 2px; }
+  h4 { padding-left: 0; }
+  .skills div { grid-template-columns: 1fr; row-gap: 2px; }
+  .skills dt { padding-top: 0; }
+}
+
+@media print {
+  @page { size: letter; margin: 0.4in 0.5in; }
+  :root { --paper: #FFFFFF; --ink: #111816; --muted: #4A5553; --rule: #C9D0CD; --accent: #0B5A41; --fig-col: 1.14in; }
+  html { scroll-behavior: auto; }
+  body { font-size: 8.9pt; line-height: 1.27; }
+  .wrap { max-width: none; padding: 0; }
+  a { text-decoration: none; color: inherit; }
+  .top { padding-top: 0; }
+  .name { font-size: 17pt; }
+  .contact { font-size: 9pt; gap: 2pt 12pt; }
+  .contact .pdf { display: none; }
+  .contact .site { display: list-item; }
+  .statement { font-size: 11.5pt; line-height: 1.25; max-width: none; margin-top: 6pt; }
+  .proof { display: none; }
+  .proof .row { margin-top: 3.5pt; }
+  .proof .where { display: none; }
+  .row { margin-top: 3.5pt; column-gap: 10pt; break-inside: avoid; }
+  .row .claim { max-width: none; }
+  .row .fig { padding-top: 0; }
+  .fig b, .proof .row .fig b { font-size: 11pt; }
+  .fig b.word { font-size: 9pt; padding-top: 1pt; }
+  .fig small { font-size: 7.6pt; margin-top: 1.5pt; }
+  section { margin-top: 7pt; padding-top: 4.5pt; break-inside: auto; }
+  section h2 { font-size: 12pt; break-after: avoid; }
+  .intro { font-size: 8.8pt; margin-top: 2pt; max-width: none; }
+  .job { margin-top: 4pt; }
+  .job h3 { font-size: 10.5pt; display: inline; }
+  .job .when { font-size: 8.4pt; margin-top: 0; display: inline; }
+  .job .when::before { content: " "; }
+  h4 { font-size: 8.8pt; margin-top: 5pt; padding-left: calc(var(--fig-col) + 10pt); break-after: avoid; }
+  h4 + .row { margin-top: 2pt; }
+  h4.p2 { break-before: page; margin-top: 0; }
+  section .rows { margin-top: 1pt; }
+  .projects .row { margin-top: 4pt; }
+  .projects .claim .status { font-size: 8.4pt; margin-top: 1pt; display: inline; }
+  .projects .claim .status::before { content: " "; }
+  .skills { gap: 1.5pt; margin-top: 4pt; max-width: none; }
+  .skills div { column-gap: 10pt; }
+  .skills dt { font-size: 9pt; padding-top: 0; }
+  footer { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="top">
+    <h1 class="name">Kash Chilakamarthy</h1>
+    <ul class="contact">
+      <li>Austin, Texas</li>
+      <li><a href="mailto:kasyap.cm@gmail.com">kasyap.cm@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/kash-chilakamarthy-34130248">LinkedIn</a></li>
+      <li><a href="https://github.com/kashcm">github.com/kashcm</a></li>
+      <li class="pdf"><a href="resume.pdf">Resume as PDF</a></li>
+      <li class="site"><a href="https://kashcm.github.io">kashcm.github.io</a></li>
+    </ul>
+  </div>
+
+  <p class="statement">I build AI agents that run in production, and the harnesses, eval gates and memory that keep them honest. Eleven years of engineering at IBM, across multi-cloud cost analytics, AIOps and observability. The remediation agent I started and built at IBM Instana is the first responder for security and incident tickets across the division: more than 100 teams, more than 1,800 repositories, 22 languages. I build products that people adopt and businesses rely on: carefully designed, secure by default, built for scale, and instrumented from the first commit. I measure before I claim, including when the answer is that a feature did not help.</p>
+
+  <div class="proof">
+    <div class="row">
+      <p class="claim">Of the pull requests the agent opened that reviewers have decided on since August 24, 2026. They asked for changes on 3%.</p>
+      <p class="fig"><b>82%</b><small>of reviewed pull requests merged</small></p>
+      <a class="where" href="#agent">The agent</a>
+    </div>
+    <div class="row">
+      <p class="claim">The agent decides whether a change is needed, proves the fix in a sandbox, and opens a pull request for human review.</p>
+      <p class="fig"><b>Under 6 min</b><small>median ticket to verdict</small></p>
+      <a class="where" href="#agent">The agent</a>
+    </div>
+    <div class="row">
+      <p class="claim">Built from confirmed production tickets. The gate has overruled me: routing stayed in plain code after a <span class="nb">model-based</span> router scored lower.</p>
+      <p class="fig"><b>10</b><small>eval suites gating changes</small></p>
+      <a class="where" href="#evals">Evals</a>
+    </div>
+    <div class="row">
+      <p class="claim">Plus one pending application and two inventions from the agent work approved for filing in 2026.</p>
+      <p class="fig"><b>3</b><small>granted US patents</small></p>
+      <a class="where" href="#patents">Patents</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="experience" aria-labelledby="experience-h">
+  <h2 id="experience-h">Experience</h2>
+
+  <div class="job">
+    <h3>IBM Instana. Software Engineer; Team Lead, CI/CD Observability</h3>
+    <p class="when">Austin, Texas. May 2024 to present.</p>
+  </div>
+
+  <div class="rows">
+    <h4 id="agent">An autonomous remediation agent <span>(sole author, March 2026 to present)</span></h4>
+    <div class="row">
+      <p class="claim">Initiated and built the agent to address my team&rsquo;s CVE backlog, then led its rollout division-wide. More than 100 teams have onboarded more than 1,800 repositories in 22 languages, each organization its own tenant. It takes security and incident tickets from Jira, GitHub, Slack and Instana, decides whether a change is needed, proves the fix, and opens a pull request for human review. Median time to a verdict is under 6 minutes.</p>
+      <p class="fig"><b>100+</b><small>teams, division-wide rollout</small></p>
+    </div>
+    <div class="row">
+      <p class="claim">Of the pull requests reviewers have decided on since August 24, 2026, 82% were merged and 3% drew a change request.</p>
+      <p class="fig"><b>82%</b><small>of reviewed PRs merged</small></p>
+    </div>
+    <div class="row">
+      <p class="claim">A <span class="nb">multi-stage</span> pipeline, not a prompt: intake from four sources, <span class="nb">de-duplication</span> against work already merged, a decision on whether any change is needed, a fix planned across six package ecosystems and container base images, then proof in an isolated sandbox (dependency resolution, build, tests and a fresh vulnerability scan). The model is used only where deterministic tooling cannot decide.</p>
+      <p class="fig"><b>6</b><small>package ecosystems</small></p>
+    </div>
+    <div class="row">
+      <p class="claim">Teams now leave 93% of the agent’s routing decisions uncorrected. When they kept re-routing tickets by hand, I rewrote the routing policy from the record of their corrections.</p>
+      <p class="fig"><b>93%</b><small>routing left uncorrected</small></p>
+    </div>
+    <div class="row">
+      <p class="claim">Owned product and design as well as code: wrote the requirements and roadmap, designed how people hand work to the agent in Slack, Jira and GitHub and how it reports back, designed the operations dashboard, defined the outcome metrics, and ran the rollout.</p>
+      <p class="fig"><b class="word">Owner</b><small>product, design and code</small></p>
+    </div>
+
+    <h4 id="evals">Agent harness and eval gates <span>(October 2026 to present)</span></h4>
+    <div class="row">
+      <p class="claim">Wrote the agent harness from scratch (the agent loop, tool use and session handling) and made it the only engine on the <span class="nb">pre-production</span> platform, replacing a vendor CLI behind a single seam, so a model swap is a configuration change and an eval run. Restructured the remediation agent into one orchestrator loop and worker loops serving four agents: CVE remediation, QA, SRE and code.</p>
+      <p class="fig"><b>4 agents</b><small>one harness, <span class="nb">pre-production</span></small></p>
+    </div>
+    <div class="row">
+      <p class="claim">Eval infrastructure that gates every change: ten suites built from confirmed production tickets, plus an <span class="nb">LLM-judge</span> calibration on every push that the judge must pass at 100%. The gate has overruled me: a <span class="nb">model-based</span> router scored 90% against 97% for plain code, so routing stayed in code.</p>
+      <p class="fig"><b>97%</b><small>code router, 90% for the model</small></p>
+    </div>
+
+    <h4>Agent memory, measured</h4>
+    <div class="row">
+      <p class="claim">Replaced an <span class="nb">in-process</span> memory table with a <span class="nb">tenant-isolated</span> memory service shared by every agent: against the old table, p95 latency fell 85% and throughput rose ninefold under concurrent load. What one run learns is confirmed over later runs before it is trusted, and retired when it stops helping.</p>
+      <p class="fig"><b>85%</b><small>lower p95 latency</small></p>
+    </div>
+    <div class="row">
+      <p class="claim">Memory on against memory off, on real workloads. On <span class="nb">browser-based</span> documentation testing, memory cut model calls by up to 22%, cost by up to 33% and run time by 27%. On remediation, a lesson mined from a rejected pull request fixed a test fixture that had been failing in most runs.</p>
+      <p class="fig"><b>33%</b><small>lower cost, at best</small></p>
+    </div>
+    <div class="row">
+      <p class="claim">A <span class="nb">self-improvement</span> trial: the harness proposes a lesson from a failure and tests it against no lesson and a placebo. A <span class="nb">human-written</span> rule passed every trial and the system&rsquo;s own proposals passed none.</p>
+      <p class="fig"><b class="word off">None promoted</b><small>184 sessions</small></p>
+    </div>
+
+    <h4>Models, tools and enablement</h4>
+    <div class="row">
+      <p class="claim"><span class="nb">Fine-tuned</span> a 3B IBM Granite model for <span class="nb">CPU-only</span> regional serving and built its evaluation pipeline; it reaches 98% schema conformance on <span class="nb">held-out</span> data. In the prototype, cut median RAG chat latency on CPU by 88% by routing common questions to curated answers.</p>
+      <p class="fig"><b>98%</b><small>schema conformance, held out</small></p>
+    </div>
+    <div class="row">
+      <p class="claim">Bobville, an editor extension and registry I built so teams can share skills, modes and MCP servers for IBM&rsquo;s AI coding assistant. Teams in nine product groups adopted it, including Red Hat, and IBM&rsquo;s developer certification program distributes its tooling through it.</p>
+      <p class="fig"><b>9</b><small>IBM product groups using it</small></p>
+    </div>
+    <div class="row">
+      <p class="claim">Project Cortex: <span class="nb">git-versioned</span>, verifiable memory for coding agents, served over MCP.</p>
+      <p class="fig"><b class="word">First place</b><small>IBM Austin hackathon</small></p>
+    </div>
+    <h4 class="p2">Product delivery, customers and leadership</h4>
+    <div class="row">
+      <p class="claim">As team lead for CI/CD Observability, delivered the Argo Rollouts integration and released a metric provider plugin that drives canary and <span class="nb">blue-green</span> promotion from live observability data.</p>
+      <p class="fig"><b class="word">Team lead</b><small>CI/CD Observability</small></p>
+    </div>
+    <div class="row">
+      <p class="claim">Led IBM Instana&rsquo;s <span class="nb">two-way</span> Slack app through development and Slack Marketplace certification. Created and own the Microsoft Teams app, and built the backend for the <span class="nb">two-way</span> ServiceNow integration (Java, Kafka, Elasticsearch). All three are in use by enterprise customers, and I <span class="nb">root-cause</span> the customer cases that come in on them.</p>
+      <p class="fig"><b>April 2026</b><small>Slack Marketplace approval</small></p>
+    </div>
+  </div>
+
+  <div class="job">
+    <h3>IBM Watson AIOps and AIOps Insights. Software Engineer</h3>
+    <p class="when">2020 to May 2024.</p>
+  </div>
+  <div class="rows">
+    <div class="row">
+      <p class="claim">Built install and lifecycle automation for IBM Cloud Pak for Watson AIOps on Red Hat OpenShift (operators, catalog sources and installer tooling), and GitOps deployment for AIOps Insights SaaS.</p>
+      <p class="fig"><b class="word">OpenShift</b><small>install and lifecycle</small></p>
+    </div>
+  </div>
+
+  <div class="job">
+    <h3>IBM Cloud cost analytics, joined through Gravitant (an IBM company). Software Engineer</h3>
+    <p class="when">July 2015 to 2020.</p>
+  </div>
+  <div class="rows">
+    <div class="row">
+      <p class="claim">Designed and built the core backend engine (Python, Spark, Kubernetes) that analyzed customers&rsquo; daily cloud usage across AWS, Azure, IBM Cloud and Google Cloud to produce cost predictions and insights, and wrote its <span class="nb">API-driven</span> and <span class="nb">message-driven</span> services in Python and Go. Began at Gravitant, where I designed the encryption model for data in motion and at rest.</p>
+      <p class="fig"><b class="word">4 clouds</b><small>one cost analytics engine</small></p>
+    </div>
+  </div>
+</section>
+
+<section id="own" aria-labelledby="own-h">
+  <h2 id="own-h">Built in my own time</h2>
+  <p class="intro">Two products and a workshop since June 2026, built with Claude Code: spec, plan, then subagents, with tests as the gate.</p>
+  <div class="rows">
+    <div class="row">
+      <p class="claim"><a href="https://kalamanam.com">Kalamanam</a>, a <span class="nb">Telugu-first</span> Hindu almanac for older readers: daily timings, festival dates for the reader&rsquo;s own city, and chanted scripture. Written spec on June 21, 2026, App Store on August 24, Google Play three days later; 677 monthly and 304 weekly active users on December 9. 92% of new users finish onboarding and go on to use a second part of the app. Across more than 1,600 devices since August, the app has recorded two script errors. The <span class="nb">on-device</span> astronomy engine is checked against a published almanac to within 2 minutes.</p>
+      <p class="fig"><b>677</b><small>monthly active users</small></p>
+    </div>
+    <div class="row">
+      <p class="claim"><a href="https://tumburu.org">Tumburu</a>, a practice app for singers of Indian music, in private beta. It names a song&rsquo;s raga (its melodic framework) on a public benchmark that spans 95 ragas, with no training data. On the sealed test set, <span class="nb">macro-averaged</span> <span class="nb">top-1</span> accuracy rose from 27.4% to 41.3%. Correct classifications rose from 17 to 23 of 65 recordings.</p>
+      <p class="fig"><b>41.3%</b><small>macro <span class="nb">top-1</span>, from 27.4%</small></p>
+    </div>
+    <div class="row">
+      <p class="claim">Vocal separation improved from 8.58 to 11.42 dB on the <span class="nb">MUSDB18-HQ</span> benchmark, nine days from an overnight agent finding to production. Singers who do not consent to <span class="nb">third-party</span> AI, including everyone under 18, get a <span class="nb">self-hosted</span> Whisper instead of Gemini.</p>
+      <p class="fig"><b>11.42 dB</b><small>vocal separation, from 8.58</small></p>
+    </div>
+    <div class="row">
+      <p class="claim">A Whisper LoRA <span class="nb">fine-tune</span> on 15.3 hours of sung Telugu missed its <span class="nb">pre-written</span> bar. An instrument detector that scored well turned out to be learning ensemble <span class="nb">line-up</span> priors rather than listening.</p>
+      <p class="fig"><b class="word off">Did not ship</b><small>2 results held back</small></p>
+    </div>
+    <div class="row">
+      <p class="claim"><a href="https://github.com/kashcm/slm-workshop">Small Language Models: a practical workshop</a> for working engineers, with a facilitator kit so someone else can run it. Labs cover constrained extraction, <span class="nb">per-step</span> agent reliability, and an eval harness with an LLM judge checked against human labels.</p>
+      <p class="fig"><b>9 labs</b><small>4 decks, MIT licensed</small></p>
+    </div>
+  </div>
+</section>
+
+<section id="patents" aria-labelledby="patents-h">
+  <h2 id="patents-h">Patents and publications</h2>
+  <p class="intro">Patents are filed under my legal name, Naga ManojKasyap Chilakamarthy Venkata.</p>
+  <div class="rows">
+    <div class="row">
+      <p class="claim"><a href="https://patents.google.com/patent/US12058587B2/en">US 12,058,587</a> (2024): a phone or wearable that detects a <span class="nb">high-risk</span> situation and starts emergency communication on its own. <a href="https://patents.google.com/patent/US11860944B2/en">US 11,860,944</a> (2024): an interface that infers a user&rsquo;s state and steps in with a corrective action. <a href="https://patents.google.com/patent/US11640276B2/en">US 11,640,276</a> (2023): a device that shields a voice assistant&rsquo;s microphone until a key term is spoken. Pending: <a href="https://patents.google.com/patent/US20260220628A1/en">US 2026/0220628 A1</a> (filed 2025), biometric wallet credentials verified without exposing the raw biometric. Published: <a href="https://patents.google.com/patent/US20210224819A1/en">US 2021/0224819 A1</a> (2021), carbon footprint tracker.</p>
+      <p class="fig"><b class="word">3 granted</b><small>1 pending, 5 publications</small></p>
+    </div>
+    <div class="row">
+      <p class="claim">Two inventions from the agent work are approved for filing: agent memory that keeps different kinds of knowledge for different lengths of time and shares a lesson across repositories only once it is vetted, and shared working state that lets a batch of agent runs build on each other&rsquo;s file changes and merge them safely. Eight disclosures submitted in 2026.</p>
+      <p class="fig"><b class="word">From the agent</b><small>approved for filing</small></p>
+    </div>
+    
+  </div>
+</section>
+
+<section id="skills" aria-labelledby="skills-h">
+  <h2 id="skills-h">Skills and education</h2>
+  <dl class="skills">
+    <div><dt>Agent systems</dt><dd>Agent harnesses and loops, tool use, context and memory management, <span class="nb">multi-agent</span> routing, sandboxed execution, <span class="nb">multi-tenant</span> isolation, Model Context Protocol (MCP)</dd></div>
+    <div><dt>Evaluation</dt><dd>Eval suites and gates, <span class="nb">LLM-judge</span> calibration against human labels, sealed and <span class="nb">held-out</span> splits, paired sequential trials, regression detection</dd></div>
+    <div><dt>Models</dt><dd>Claude and Claude Code, Gemini, IBM Granite, Whisper; LoRA <span class="nb">fine-tuning</span>, llama.cpp, MLX, CPU inference serving, RAG</dd></div>
+    <div><dt>Product</dt><dd>Requirements and roadmaps, interaction design for chat and ticket workflows, rollout and adoption metrics</dd></div>
+    <div><dt>Engineering</dt><dd>Python, Rust, TypeScript, Java, Go; Kubernetes, Postgres, Kafka, Docker, Cloud Run, CI/CD, GitOps</dd></div>
+    <div><dt>Education</dt><dd>MS in Computer Science, Wright State University, 2015</dd></div>
+  </dl>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span>Kash Chilakamarthy</span><span>Updated December 2026</span><span><a href="https://kashcm.github.io">kashcm.github.io</a></span></div>
+</footer>
+
+</body>
+</html>
