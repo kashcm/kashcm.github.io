@@ -63,7 +63,7 @@ p { margin: 0; }
 .contact { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; margin: 0; padding: 0; font-family: var(--grotesk); font-size: 15px; }
 .contact a { color: var(--ink); text-decoration-color: var(--rule); }
 .contact a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-.contact .site { display: none; }
+.contact .site, .contact .print-only { display: none; }
 
 .statement {
   font-size: clamp(25px, 3.6vw, 36px);
@@ -149,9 +149,10 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 18px; display: fl
   a { text-decoration: none; color: inherit; }
   .top { padding-top: 0; }
   .name { font-size: 17pt; }
-  .contact { font-size: 9pt; gap: 2pt 12pt; }
-  .contact .pdf { display: none; }
-  .contact .site { display: list-item; }
+  .contact { font-size: 8.5pt; gap: 1.5pt 8pt; }
+  .contact .pdf, .contact .screen-only { display: none; }
+  .contact .site, .contact .print-only { display: list-item; }
+  .contact span.print-only { display: inline; }
   .statement { font-size: 11.5pt; line-height: 1.25; max-width: none; margin-top: 6pt; }
   .proof { display: none; }
   .proof .row { margin-top: 3.5pt; }
@@ -187,22 +188,22 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 18px; display: fl
 
 <header class="wrap">
   <div class="top">
-    <h1 class="name">Kash Chilakamarthy <span class="role">Tech Lead and Product Owner, Agent Systems, IBM Instana</span></h1>
+    <h1 class="name">Kash Chilakamarthy <span class="role">Tech Lead, Agent Systems, IBM Instana</span></h1>
     <ul class="contact">
       <li>Austin, Texas</li>
       <li><a href="mailto:kasyap.cm@gmail.com">kasyap.cm@gmail.com</a></li>
-      <li><a href="https://www.linkedin.com/in/kash-chilakamarthy-34130248">LinkedIn</a></li>
+      <li><a href="https://www.linkedin.com/in/kash-chilakamarthy/"><span class="screen-only">LinkedIn</span><span class="print-only">linkedin.com/in/kash-chilakamarthy</span></a></li>
       <li><a href="https://github.com/kashcm">github.com/kashcm</a></li>
       <li class="pdf"><a href="resume.pdf">Resume as PDF</a></li>
       <li class="site"><a href="https://kashcm.github.io">kashcm.github.io</a></li>
     </ul>
   </div>
 
-  <p class="statement">I build AI agents that run in production, and the harnesses, eval gates and memory that keep them honest. Eleven years of engineering at IBM, across multi-cloud cost analytics, AIOps and observability. The remediation agent I started and built at IBM Instana is the first responder for security and incident tickets across the division: more than 100 teams, more than 1,800 repositories, 22 languages. I build products that people adopt and businesses rely on: carefully designed, secure by default, built for scale, and instrumented from the first commit. I measure before I claim, including when the answer is that a feature did not help.</p>
+  <p class="statement">Eleven years of engineering at IBM across multi-cloud cost analytics, AIOps, observability and production AI agents. Initiated and built IBM Instana&rsquo;s autonomous remediation agent&mdash;triaging security and incident tickets across polyglot repositories in <span class="nb">tenant-isolated</span> sandboxes&mdash;alongside the harnesses, eval gates and memory that keep agents honest. I build products designed for adoption, security and scale, and I measure before I claim, including when the answer is that a feature did not help.</p>
 
   <div class="proof">
     <div class="row">
-      <p class="claim">Of the pull requests the agent opened that reviewers have decided on since August 24, 2026. They asked for changes on 3%.</p>
+      <p class="claim">Share of agent PRs merged among those reviewed and decided since August 24, 2026; reviewers requested changes on 3%.</p>
       <p class="fig"><b>82%</b><small>of reviewed pull requests merged</small></p>
       <a class="where" href="#agent">The agent</a>
     </div>
@@ -230,22 +231,22 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 18px; display: fl
   <h2 id="experience-h">Experience</h2>
 
   <div class="job">
-    <h3>IBM Instana. Software Engineer; Team Lead, CI/CD Observability</h3>
+    <h3>IBM Instana. Tech Lead, Agent Systems &amp; CI/CD Observability</h3>
     <p class="when">Austin, Texas. May 2024 to present.</p>
   </div>
 
   <div class="rows">
-    <h4 id="agent">An autonomous remediation agent <span>(sole author, March 2026 to present)</span></h4>
+    <h4 id="agent">An autonomous remediation agent <span>(initiator &amp; sole engineer, March 2026 to present)</span></h4>
     <div class="row">
-      <p class="claim">Initiated and built the agent to address my team&rsquo;s CVE backlog, then led its rollout division-wide. More than 100 teams have onboarded more than 1,800 repositories in 22 languages, each organization its own tenant. It takes security and incident tickets from Jira, GitHub, Slack and Instana, decides whether a change is needed, proves the fix, and opens a pull request for human review. Median time to a verdict is under 6 minutes.</p>
-      <p class="fig"><b>100+</b><small>teams, division-wide rollout</small></p>
+      <p class="claim">Initiated and built the agent to address my team&rsquo;s CVE backlog, then expanded it across the division (100+ teams and 1,600+ polyglot repositories enrolled, isolated per tenant). It triages Jira, GitHub, Slack and Instana tickets across Java, Python (uv, etc.), Go, Rust, Node.js, Scala and C/C++/C#, proves each fix, and opens a PR for human review in under 6 minutes median.</p>
+      <p class="fig"><b class="word">Multi-tenant</b><small>100+ teams enrolled</small></p>
     </div>
     <div class="row">
       <p class="claim">Of the pull requests reviewers have decided on since August 24, 2026, 82% were merged and 3% drew a change request.</p>
       <p class="fig"><b>82%</b><small>of reviewed PRs merged</small></p>
     </div>
     <div class="row">
-      <p class="claim">A <span class="nb">multi-stage</span> pipeline, not a prompt: intake from four sources, <span class="nb">de-duplication</span> against work already merged, a decision on whether any change is needed, a fix planned across six package ecosystems and container base images, then proof in an isolated sandbox (dependency resolution, build, tests and a fresh vulnerability scan). The model is used only where deterministic tooling cannot decide.</p>
+      <p class="claim">A <span class="nb">multi-stage</span> pipeline, not a prompt: intake from four sources, <span class="nb">de-duplication</span> against work already merged, a decision on whether any change is needed, automated dependency fixes planned across six package ecosystems and container base images, then proof in an isolated sandbox (dependency resolution, build, tests and a fresh vulnerability scan). The model is used only where deterministic tooling cannot decide.</p>
       <p class="fig"><b>6</b><small>package ecosystems</small></p>
     </div>
     <div class="row">
@@ -257,7 +258,7 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 18px; display: fl
       <p class="fig"><b class="word">Owner</b><small>product, design and code</small></p>
     </div>
 
-    <h4 id="evals">Agent harness and eval gates <span>(October 2026 to present)</span></h4>
+    <h4 id="evals">Agent harness and eval gates <span>(pre-production platform, October 2026 to present)</span></h4>
     <div class="row">
       <p class="claim">Wrote the agent harness from scratch (the agent loop, tool use and session handling) and made it the only engine on the <span class="nb">pre-production</span> platform, replacing a vendor CLI behind a single seam, so a model swap is a configuration change and an eval run. Restructured the remediation agent into one orchestrator loop and worker loops serving four agents: CVE remediation, QA, SRE and code.</p>
       <p class="fig"><b>4 agents</b><small>one harness, <span class="nb">pre-production</span></small></p>
@@ -267,21 +268,21 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 18px; display: fl
       <p class="fig"><b>97%</b><small>code router, 90% for the model</small></p>
     </div>
 
-    <h4>Agent memory, measured</h4>
+    <h4>Agent memory, measured <span>(shared memory service &amp; trials)</span></h4>
     <div class="row">
       <p class="claim">Replaced an <span class="nb">in-process</span> memory table with a <span class="nb">tenant-isolated</span> memory service shared by every agent: against the old table, p95 latency fell 85% and throughput rose ninefold under concurrent load. What one run learns is confirmed over later runs before it is trusted, and retired when it stops helping.</p>
       <p class="fig"><b>85%</b><small>lower p95 latency</small></p>
     </div>
     <div class="row">
       <p class="claim">Memory on against memory off, on real workloads. On <span class="nb">browser-based</span> documentation testing, memory cut model calls by up to 22%, cost by up to 33% and run time by 27%. On remediation, a lesson mined from a rejected pull request fixed a test fixture that had been failing in most runs.</p>
-      <p class="fig"><b>33%</b><small>lower cost, at best</small></p>
+      <p class="fig"><b>33%</b><small>peak cost reduction</small></p>
     </div>
     <div class="row">
       <p class="claim">A <span class="nb">self-improvement</span> trial: the harness proposes a lesson from a failure and tests it against no lesson and a placebo. A <span class="nb">human-written</span> rule passed every trial and the system&rsquo;s own proposals passed none.</p>
-      <p class="fig"><b class="word off">None promoted</b><small>184 sessions</small></p>
+      <p class="fig"><b class="word">184 trials</b><small>0 proposals promoted</small></p>
     </div>
 
-    <h4>Models, tools and enablement</h4>
+    <h4>Models, tools and enablement <span>(fine-tuning, developer tooling &amp; MCP)</span></h4>
     <div class="row">
       <p class="claim"><span class="nb">Fine-tuned</span> a 3B IBM Granite model for <span class="nb">CPU-only</span> regional serving and built its evaluation pipeline; it reaches 98% schema conformance on <span class="nb">held-out</span> data. In the prototype, cut median RAG chat latency on CPU by 88% by routing common questions to curated answers.</p>
       <p class="fig"><b>98%</b><small>schema conformance, held out</small></p>
@@ -294,14 +295,18 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 18px; display: fl
       <p class="claim">Project Cortex: <span class="nb">git-versioned</span>, verifiable memory for coding agents, served over MCP.</p>
       <p class="fig"><b class="word">First place</b><small>IBM Austin hackathon</small></p>
     </div>
-    <h4 class="p2">Product delivery, customers and leadership</h4>
+    <h4 class="p2">Bidirectional alerting platform and CI/CD observability <span>(IBM Instana, May 2024 to present)</span></h4>
     <div class="row">
-      <p class="claim">As team lead for CI/CD Observability, delivered the Argo Rollouts integration and released a metric provider plugin that drives canary and <span class="nb">blue-green</span> promotion from live observability data.</p>
-      <p class="fig"><b class="word">Team lead</b><small>CI/CD Observability</small></p>
+      <p class="claim">Architected Instana&rsquo;s <span class="nb">two-way</span> alerting core (Java, Kafka, Elasticsearch) for SaaS and <span class="nb">self-hosted</span>, replacing webhooks with <span class="nb">event-driven</span> state, note and closure sync.</p>
+      <p class="fig"><b class="word">2-way sync</b><small>SaaS &amp; <span class="nb">self-hosted</span></small></p>
     </div>
     <div class="row">
-      <p class="claim">Led IBM Instana&rsquo;s <span class="nb">two-way</span> Slack app through development and Slack Marketplace certification. Created and own the Microsoft Teams app, and built the backend for the <span class="nb">two-way</span> ServiceNow integration (Java, Kafka, Elasticsearch). All three are in use by enterprise customers, and I <span class="nb">root-cause</span> the customer cases that come in on them.</p>
-      <p class="fig"><b>April 2026</b><small>Slack Marketplace approval</small></p>
+      <p class="claim">Led the Slack app to Marketplace approval (OAuth 2.0, <span class="nb">in-UI</span> migration, thread sync, <span class="nb">in-Slack</span> closure), created the Teams app, and built the ServiceNow Store ITSM backend (staging tables or incident sync, <span class="nb">auto-close</span>). All three serve enterprise customers; I <span class="nb">root-cause</span> escalations.</p>
+      <p class="fig"><b>April 2026</b><small>Slack, Teams &amp; ServiceNow</small></p>
+    </div>
+    <div class="row">
+      <p class="claim">As CI/CD Observability lead, shipped Argo CD/Rollouts monitoring (correlating GitOps drift with APM traces) and the Go <span class="nb">go-plugin</span> RPC metric provider for canary gating.</p>
+      <p class="fig"><b class="word">Team lead</b><small>CI/CD Observability</small></p>
     </div>
   </div>
 
@@ -322,7 +327,7 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 18px; display: fl
   </div>
   <div class="rows">
     <div class="row">
-      <p class="claim">Designed and built the core backend engine (Python, Spark, Kubernetes) that analyzed customers&rsquo; daily cloud usage across AWS, Azure, IBM Cloud and Google Cloud to produce cost predictions and insights, and wrote its <span class="nb">API-driven</span> and <span class="nb">message-driven</span> services in Python and Go. Began at Gravitant, where I designed the encryption model for data in motion and at rest.</p>
+      <p class="claim">Designed and built the core backend engine (Python, Spark, RabbitMQ, MariaDB, Kubernetes) that analyzed customers&rsquo; daily cloud usage across AWS, Azure, IBM Cloud and Google Cloud to produce cost predictions and insights, and wrote its <span class="nb">API-driven</span> and <span class="nb">message-driven</span> services in Python and Go. Began at Gravitant, where I designed the encryption model for data in motion and at rest.</p>
       <p class="fig"><b class="word">4 clouds</b><small>one cost analytics engine</small></p>
     </div>
   </div>
@@ -337,7 +342,7 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 18px; display: fl
       <p class="fig"><b>677</b><small>monthly active users</small></p>
     </div>
     <div class="row">
-      <p class="claim"><a href="https://tumburu.org">Tumburu</a>, a practice app for singers of Indian music, in private beta. It names a song&rsquo;s raga (its melodic framework) on a public benchmark that spans 95 ragas, with no training data. On the sealed test set, <span class="nb">macro-averaged</span> <span class="nb">top-1</span> accuracy rose from 27.4% to 41.3%. Correct classifications rose from 17 to 23 of 65 recordings.</p>
+      <p class="claim"><a href="https://tumburu.org">Tumburu</a>, a practice app for singers of Indian music, in private beta. It names a song&rsquo;s raga (its melodic framework) on a <span class="nb">95-raga</span> benchmark with no training data. On the sealed test set, <span class="nb">macro-averaged</span> <span class="nb">top-1</span> accuracy rose from 27.4% to 41.3% (17 to 23 of 65 recordings).</p>
       <p class="fig"><b>41.3%</b><small>macro <span class="nb">top-1</span>, from 27.4%</small></p>
     </div>
     <div class="row">
@@ -346,7 +351,7 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 18px; display: fl
     </div>
     <div class="row">
       <p class="claim">A Whisper LoRA <span class="nb">fine-tune</span> on 15.3 hours of sung Telugu missed its <span class="nb">pre-written</span> bar. An instrument detector that scored well turned out to be learning ensemble <span class="nb">line-up</span> priors rather than listening.</p>
-      <p class="fig"><b class="word off">Did not ship</b><small>2 results held back</small></p>
+      <p class="fig"><b class="word">Eval-gated</b><small>2 models held back</small></p>
     </div>
     <div class="row">
       <p class="claim"><a href="https://github.com/kashcm/slm-workshop">Small Language Models: a practical workshop</a> for working engineers, with a facilitator kit so someone else can run it. Labs cover constrained extraction, <span class="nb">per-step</span> agent reliability, and an eval harness with an LLM judge checked against human labels.</p>
@@ -376,8 +381,8 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 18px; display: fl
   <dl class="skills">
     <div><dt>Agent systems</dt><dd>Agent harnesses and loops, tool use, context and memory management, <span class="nb">multi-agent</span> routing, sandboxed execution, <span class="nb">multi-tenant</span> isolation, Model Context Protocol (MCP)</dd></div>
     <div><dt>Evaluation</dt><dd>Eval suites and gates, <span class="nb">LLM-judge</span> calibration against human labels, sealed and <span class="nb">held-out</span> splits, paired sequential trials, regression detection</dd></div>
-    <div><dt>Models</dt><dd>Claude and Claude Code, Gemini, IBM Granite, Whisper; LoRA <span class="nb">fine-tuning</span>, llama.cpp, MLX, CPU inference serving, RAG</dd></div>
-    <div><dt>Product</dt><dd>Requirements and roadmaps, interaction design for chat and ticket workflows, rollout and adoption metrics</dd></div>
+    <div><dt>Models</dt><dd>Claude, Claude Code, Gemini, IBM Granite, Whisper, LoRA, llama.cpp, MLX, CPU inference, RAG</dd></div>
+    <div><dt>Product</dt><dd>Requirements and roadmaps, interaction design for chat and ticket workflows, dashboards, rollout and adoption metrics</dd></div>
     <div><dt>Engineering</dt><dd>Python, Rust, TypeScript, Java, Go; Kubernetes, Postgres, Kafka, Docker, Cloud Run, CI/CD, GitOps</dd></div>
     <div><dt>Education</dt><dd>MS in Computer Science, Wright State University, 2015</dd></div>
   </dl>
