@@ -260,7 +260,7 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 18px; display: fl
 
     <h4 id="evals">Agent harness and eval gates <span>(pre-production platform, October 2026 to present)</span></h4>
     <div class="row">
-      <p class="claim">Wrote the agent harness from scratch (the agent loop, tool use and session handling) and made it the only engine on the <span class="nb">pre-production</span> platform, replacing a vendor CLI behind a single seam, so a model swap is a configuration change and an eval run. Restructured the remediation agent into one orchestrator loop and worker loops serving four agents: CVE remediation, QA, SRE and code.</p>
+      <p class="claim">Wrote the agent harness from scratch (the agent loop, tool use and session handling) and made it the only engine on the <span class="nb">pre-production</span> platform, replacing a vendor CLI behind a single seam, so a model swap is a configuration change and an eval run. Evolved the single remediation agent into one orchestrator loop and worker loops serving four specialized agents: CVE remediation, QA, SRE and code.</p>
       <p class="fig"><b>4 agents</b><small>one harness, <span class="nb">pre-production</span></small></p>
     </div>
     <div class="row">
@@ -301,11 +301,11 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 18px; display: fl
       <p class="fig"><b class="word">2-way sync</b><small>SaaS &amp; <span class="nb">self-hosted</span></small></p>
     </div>
     <div class="row">
-      <p class="claim">Led the Slack app to Marketplace approval (OAuth 2.0, <span class="nb">in-UI</span> migration, thread sync, <span class="nb">in-Slack</span> closure), created the Teams app, and built the ServiceNow Store ITSM backend (staging tables or incident sync, <span class="nb">auto-close</span>) for enterprise accounts, owning <span class="nb">customer-facing</span> escalations and <span class="nb">root-cause</span> analysis.</p>
+      <p class="claim">Led the Slack app to Marketplace approval (OAuth 2.0, <span class="nb">in-UI</span> migration, thread sync, <span class="nb">in-Slack</span> closure), created the Microsoft Teams app, and built the ServiceNow Store ITSM backend (staging tables or incident sync, <span class="nb">auto-close</span>). All three serve enterprise customers; I lead escalations and <span class="nb">root-cause</span> analysis.</p>
       <p class="fig"><b>April 2026</b><small>Slack, Teams &amp; ServiceNow</small></p>
     </div>
     <div class="row">
-      <p class="claim">As CI/CD Observability lead, shipped Argo CD/Rollouts monitoring (correlating GitOps drift with APM traces) and the Go <span class="nb">go-plugin</span> RPC metric provider for canary gating.</p>
+      <p class="claim">As CI/CD Observability lead, shipped Argo CD and Argo Rollouts monitoring (correlating GitOps drift with APM traces) and the <span class="nb">go-plugin</span> RPC metric provider (Go) for canary gating.</p>
       <p class="fig"><b class="word">Team lead</b><small>CI/CD Observability</small></p>
     </div>
   </div>
@@ -382,7 +382,7 @@ footer .wrap { border-top: 1px solid var(--rule); padding-top: 18px; display: fl
     <div><dt>Agent systems</dt><dd>Agent harnesses and loops, tool use, context and memory management, <span class="nb">multi-agent</span> routing, sandboxed execution, <span class="nb">multi-tenant</span> isolation, Model Context Protocol (MCP)</dd></div>
     <div><dt>Evaluation</dt><dd>Eval suites and gates, <span class="nb">LLM-judge</span> calibration against human labels, sealed and <span class="nb">held-out</span> splits, paired sequential trials, regression detection</dd></div>
     <div><dt>Models</dt><dd>Claude, Claude Code, Gemini, IBM Granite, Whisper, LoRA, llama.cpp, MLX, CPU inference, RAG</dd></div>
-    <div><dt>Product</dt><dd>Requirements, roadmaps, <span class="nb">customer-facing</span> onboarding/escalations, chat/ticket UX, dashboards, metrics</dd></div>
+    <div><dt>Product</dt><dd>Requirements, roadmaps, customer onboarding/escalations, chat/ticket UX, dashboards, rollout metrics</dd></div>
     <div><dt>Engineering</dt><dd>Python, Rust, TypeScript, Java, Go; K8s Operator pattern, k3s, OPA, Kafka, Postgres, Docker, CI/CD, GitOps</dd></div>
     <div><dt>Education</dt><dd>MS in Computer Science, Wright State University, 2015</dd></div>
   </dl>
